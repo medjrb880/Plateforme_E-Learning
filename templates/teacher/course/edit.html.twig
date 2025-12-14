@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le cours{% endblock %}
+
+{% block body %}
+<h1>Modifier le cours</h1>
+
+{% if course.image %}
+    <div class="mb-3">
+        <p>Image actuelle:</p>
+        <img src="{{ asset('uploads/' ~ course.image) }}" class="img-thumbnail" style="max-height: 200px;">
+    </div>
+{% endif %}
+
+{{ form_start(form) }}
+    <div class="mb-3">
+        {{ form_label(form.title) }}
+        {{ form_widget(form.title) }}
+        {{ form_errors(form.title) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.description) }}
+        {{ form_widget(form.description) }}
+        {{ form_errors(form.description) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.imageFile) }}
+        {{ form_widget(form.imageFile) }}
+        {{ form_errors(form.imageFile) }}
+        <small class="form-text text-muted">Laissez vide pour garder l'image actuelle</small>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{{ path('teacher_course_show', {'id': course.id}) }}" class="btn btn-secondary">Annuler</a>
+    </div>
+{{ form_end(form) }}
+{% endblock %}
+

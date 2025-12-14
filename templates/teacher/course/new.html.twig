@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau cours{% endblock %}
+
+{% block body %}
+<h1>Créer un nouveau cours</h1>
+
+{{ form_start(form) }}
+    <div class="mb-3">
+        {{ form_label(form.title) }}
+        {{ form_widget(form.title) }}
+        {{ form_errors(form.title) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.description) }}
+        {{ form_widget(form.description) }}
+        {{ form_errors(form.description) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.imageFile) }}
+        {{ form_widget(form.imageFile) }}
+        {{ form_errors(form.imageFile) }}
+        <small class="form-text text-muted">Formats acceptés: JPEG, PNG, GIF (max 2MB)</small>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Créer</button>
+        <a href="{{ path('teacher_course_index') }}" class="btn btn-secondary">Annuler</a>
+    </div>
+{{ form_end(form) }}
+{% endblock %}
+

@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Plateforme E-Learning{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-md-12 text-center">
+        <h1 class="display-4 mb-4">Bienvenue sur la Plateforme E-Learning</h1>
+        <p class="lead">Apprenez à votre rythme avec nos cours en ligne</p>
+        
+        {% if not app.user %}
+            <div class="mt-5">
+                <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg me-3">S'inscrire</a>
+                <a href="{{ path('app_login') }}" class="btn btn-outline-primary btn-lg">Se connecter</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

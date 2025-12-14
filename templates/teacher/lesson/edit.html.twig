@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la leçon{% endblock %}
+
+{% block body %}
+<h1>Modifier la leçon</h1>
+
+{{ form_start(form) }}
+    <div class="mb-3">
+        {{ form_label(form.title) }}
+        {{ form_widget(form.title) }}
+        {{ form_errors(form.title) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.content) }}
+        {{ form_widget(form.content) }}
+        {{ form_errors(form.content) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.videoUrl) }}
+        {{ form_widget(form.videoUrl) }}
+        {{ form_errors(form.videoUrl) }}
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{{ path('teacher_course_show', {'id': lesson.module.course.id}) }}" class="btn btn-secondary">Annuler</a>
+    </div>
+{{ form_end(form) }}
+{% endblock %}
+

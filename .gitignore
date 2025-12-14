@@ -1,0 +1,80 @@
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> php ###
+# Composer
+/composer.phar
+/vendor/
+
+# IDE - PhpStorm
+/.idea/
+*.iml
+*.iws
+*.ipr
+
+# IDE - VSCode
+/.vscode/
+
+# IDE - NetBeans
+/nbproject/private/
+/build/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# IDE - Sublime Text
+*.sublime-project
+*.sublime-workspace
+###< php ###
+
+###> system files ###
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.directory
+###< system files ###
+
+###> project specific ###
+# Uploaded files (user content)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Database
+*.sql
+*.sqlite
+*.db
+
+# Logs
+*.log
+
+# Cache
+/var/cache/*
+!/var/cache/.gitkeep
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+###< project specific ###

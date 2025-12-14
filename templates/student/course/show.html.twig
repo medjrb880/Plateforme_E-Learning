@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block body %}
+<div class="mb-4">
+    <a href="{{ path('student_course_index') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Retour aux cours
+    </a>
+</div>
+
+{% if course.image %}
+    <img src="{{ asset('uploads/' ~ course.image) }}" class="img-fluid mb-4" alt="{{ course.title }}" style="max-height: 300px;">
+{% endif %}
+
+<h1>{{ course.title }}</h1>
+<p class="lead">{{ course.description }}</p>
+
+<hr>
+
+<h2 class="mb-4">Modules</h2>
+
+{% if course.modules|length > 0 %}
+    <div class="list-group">
+        {% for module in course.modules %}
+            {% set progress = moduleProgress[module.id] ?? 0 %}
+            <div class="list-group-item">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="flex-grow-1">
+                        <h5 class="mb-2">{{ module.title }}</h5>
+                        <div class="mb-2">
+                            <small class="text-muted">
+                                {{ module.lessons|length }} leçon(s) | 
+                                {% if module.quizQuestions|length > 0 %}
+                                    Quiz disponible
+                                {% else %}
+                                    Pas de quiz
+                                {% endif %}
+                            </small>
+                        </div>
+                        <div class="progress" style="height: 8px; width: 200px;">
+                            <div class="progress-bar" role="progressbar" style="width: {{ progress }}%" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <small class="text-muted">Progression: {{ progress }}%</small>
+                    </div>
+                    <div class="btn-group" role="group">
+                        {% if module.lessons|length > 0 %}
+                            <a href="{{ path('student_lesson_show', {'id': module.lessons.first.id}) }}" class="btn btn-sm btn-primary">Commencer</a>
+                        {% endif %}
+                        {% if module.quizQuestions|length > 0 %}
+                            <a href="{{ path('student_quiz_take', {'id': module.id}) }}" class="btn btn-sm btn-info">Passer le quiz</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <p>Ce cours n'a pas encore de modules.</p>
+    </div>
+{% endif %}
+{% endblock %}
+

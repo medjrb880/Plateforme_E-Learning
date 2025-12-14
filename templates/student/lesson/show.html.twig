@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ lesson.title }}{% endblock %}
+
+{% block body %}
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('student_course_index') }}">Cours</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('student_course_show', {'id': lesson.module.course.id}) }}">{{ lesson.module.course.title }}</a></li>
+            <li class="breadcrumb-item active">{{ lesson.module.title }}</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h1 class="card-title">{{ lesson.title }}</h1>
+        <p class="text-muted">Module: {{ lesson.module.title }} | Cours: {{ lesson.module.course.title }}</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h3>Contenu</h3>
+        <div class="lesson-content">
+            {{ lesson.content|nl2br }}
+        </div>
+    </div>
+</div>
+
+{% if lesson.videoUrl %}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3>Vidéo</h3>
+            {% if 'youtube.com' in lesson.videoUrl or 'youtu.be' in lesson.videoUrl %}
+                {% set videoId = lesson.videoUrl|split('v=')[1]|split('&')[0] %}
+                {% if 'youtu.be' in lesson.videoUrl %}
+                    {% set videoId = lesson.videoUrl|split('/')|last %}
+                {% endif %}
+                <div class="ratio ratio-16x9">
+                    <iframe src="https://www.youtube.com/embed/{{ videoId }}" allowfullscreen></iframe>
+                </div>
+            {% else %}
+                <a href="{{ lesson.videoUrl }}" target="_blank" class="btn btn-primary">Voir la vidéo</a>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+
+<div class="d-flex justify-content-between">
+    <div>
+        {% if previousLesson %}
+            <a href="{{ path('student_lesson_show', {'id': previousLesson.id}) }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Leçon précédente
+            </a>
+        {% endif %}
+    </div>
+    <div>
+        {% if nextLesson %}
+            <a href="{{ path('student_lesson_show', {'id': nextLesson.id}) }}" class="btn btn-primary">
+                Leçon suivante <i class="bi bi-arrow-right"></i>
+            </a>
+        {% else %}
+            <a href="{{ path('student_course_show', {'id': lesson.module.course.id}) }}" class="btn btn-success">
+                <i class="bi bi-check-circle"></i> Retour au cours
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="alert alert-success mt-4">
+    <i class="bi bi-check-circle"></i> Cette leçon a été marquée comme complétée !
+</div>
+{% endblock %}
+

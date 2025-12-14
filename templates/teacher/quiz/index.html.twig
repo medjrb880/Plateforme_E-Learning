@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion du quiz - {{ module.title }}{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Questions du quiz - {{ module.title }}</h1>
+    <a href="{{ path('teacher_quiz_new', {'moduleId': module.id}) }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Ajouter une question
+    </a>
+</div>
+
+<p class="text-muted mb-4">Cours: {{ module.course.title }}</p>
+
+{% if questions|length > 0 %}
+    <div class="alert alert-info">
+        <strong>{{ questions|length }}</strong> question(s) dans ce quiz. (Recommandé: 3-5 questions)
+    </div>
+
+    <div class="list-group">
+        {% for question in questions %}
+            <div class="list-group-item">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                        <h5 class="mb-2">Question {{ loop.index }}</h5>
+                        <p class="mb-2"><strong>{{ question.question }}</strong></p>
+                        <div class="ms-3">
+                            <div class="mb-1">
+                                <span class="badge {% if question.correctAnswer == 'A' %}bg-success{% else %}bg-secondary{% endif %}">A</span>
+                                {{ question.optionA }}
+                            </div>
+                            <div class="mb-1">
+                                <span class="badge {% if question.correctAnswer == 'B' %}bg-success{% else %}bg-secondary{% endif %}">B</span>
+                                {{ question.optionB }}
+                            </div>
+                            <div class="mb-1">
+                                <span class="badge {% if question.correctAnswer == 'C' %}bg-success{% else %}bg-secondary{% endif %}">C</span>
+                                {{ question.optionC }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-group-vertical" role="group">
+                        <a href="{{ path('teacher_quiz_edit', {'id': question.id}) }}" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                        <form method="post" action="{{ path('teacher_quiz_delete', {'id': question.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette question ?');" style="display: inline;">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ question.id) }}">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning">
+        <p>Aucune question dans ce quiz. <a href="{{ path('teacher_quiz_new', {'moduleId': module.id}) }}">Ajoutez votre première question</a></p>
+        <p class="mb-0"><small>Recommandé: 3-5 questions par module</small></p>
+    </div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="{{ path('teacher_course_show', {'id': module.course.id}) }}" class="btn btn-secondary">Retour au cours</a>
+</div>
+{% endblock %}
+

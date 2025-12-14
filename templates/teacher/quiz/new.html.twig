@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle question de quiz{% endblock %}
+
+{% block body %}
+<h1>Ajouter une question au quiz - {{ module.title }}</h1>
+
+{{ form_start(form) }}
+    <div class="mb-3">
+        {{ form_label(form.question) }}
+        {{ form_widget(form.question) }}
+        {{ form_errors(form.question) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.optionA) }}
+        {{ form_widget(form.optionA) }}
+        {{ form_errors(form.optionA) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.optionB) }}
+        {{ form_widget(form.optionB) }}
+        {{ form_errors(form.optionB) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.optionC) }}
+        {{ form_widget(form.optionC) }}
+        {{ form_errors(form.optionC) }}
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.correctAnswer) }}
+        {{ form_widget(form.correctAnswer) }}
+        {{ form_errors(form.correctAnswer) }}
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+        <a href="{{ path('teacher_quiz_index', {'moduleId': module.id}) }}" class="btn btn-secondary">Annuler</a>
+    </div>
+{{ form_end(form) }}
+{% endblock %}
+

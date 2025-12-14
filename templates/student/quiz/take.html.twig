@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Quiz - {{ module.title }}{% endblock %}
+
+{% block body %}
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('student_course_index') }}">Cours</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('student_course_show', {'id': module.course.id}) }}">{{ module.course.title }}</a></li>
+            <li class="breadcrumb-item active">{{ module.title }}</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Quiz - {{ module.title }}</h2>
+        <p class="mb-0 text-muted">Cours: {{ module.course.title }}</p>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% for question in questions %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Question {{ loop.index }}</h5>
+                        <p class="card-text"><strong>{{ question.question }}</strong></p>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="answers[{{ question.id }}]" id="q{{ question.id }}_A" value="A" required>
+                            <label class="form-check-label" for="q{{ question.id }}_A">
+                                A) {{ question.optionA }}
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="answers[{{ question.id }}]" id="q{{ question.id }}_B" value="B" required>
+                            <label class="form-check-label" for="q{{ question.id }}_B">
+                                B) {{ question.optionB }}
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="answers[{{ question.id }}]" id="q{{ question.id }}_C" value="C" required>
+                            <label class="form-check-label" for="q{{ question.id }}_C">
+                                C) {{ question.optionC }}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            
+            <div class="alert alert-info">
+                <strong>Note:</strong> Le score minimum pour valider ce quiz est de 50%.
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Soumettre le quiz</button>
+                <a href="{{ path('student_course_show', {'id': module.course.id}) }}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
